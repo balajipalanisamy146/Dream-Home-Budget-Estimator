@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<link rel="stylesheet" href="style.css">
+
+<head>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    .background {
+      width: 100%;
+      height: 100vh;
+      background-image: url('bg1.jpg');
+      background-size: cover;
+      background-position: center;
+      position: fixed;
+      color: white;
+    }
+
+    .content {
+      position: relative;
+      text-align: center;
+      color: white;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media (max-width: 768px) {
+  .container {
+    margin: 10px;
+    padding: 15px;
+  }
+
+  .content {
+    margin: 10px;
+  }
+
+  img {
+    width: 80px;
+  }
+}
+
+  </style>
+
+  <title>Dream Home Budget Estimator </title>
+</head>
+
+
+</body>
+
+</html>
+<div class="background">
+
+  <div class="content">
+    <header>
+      <img src="logo.png">
+      <h1 class="one">Dream Home Budget Estimator</h1>
+      <h3 class="one">Plan Smart!! Dream Big!!</h3>
+    </header>
+    <form id="homeform">
+      <div class="container">
+        <div class="form-card">
+          <h1>Estimate Your Dream Home Budget</h1>
+
+          <form id="budgetForm">
+            <div class="form-group">
+              <h3 class="topic">Location</h3>
+              <select cl>
+                <option>Tamilnadu</option>
+              </select>
+
+              <h3 class="topic">Home Design Type</h3>
+
+              <select id="homeType" required>
+                <option value="">Select Home Type</option>
+                <option value="basic">🏚️Basic Designed Home</option>
+                <option value="premium">🏠Premium Designed Home</option>
+              </select>
+              <button class="sub" type="submit">submit</button>
+            </div>
+          </form>
+        </div>
+
+        <script>
+          document.getElementById("homeform").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            var selectedType = document.getElementById("homeType").value;
+            if (selectedType === "basic") {
+              window.location.href = "page1.html"; // Change to your actual file path
+            } else if (selectedType === "premium") {
+              window.location.href = "page2.html"; // Change to your actual file path
+            }
+          });
+        </script>
+
+
+
+
+        </body>
+
+        </html>

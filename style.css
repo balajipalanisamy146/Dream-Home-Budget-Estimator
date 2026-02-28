@@ -1,0 +1,121 @@
+.one {
+  color: rgb(166, 0, 255);
+}
+
+.content {
+  background-color: #eafcfceb;
+  color: aqua;
+  margin-top: 85px;
+  margin-left: 16%;
+  margin-right: 16%;
+  padding-top: 10px;
+  padding-bottom: 20px;
+  border-width: 4px;
+  border-style: solid;
+  border-color: aqua;
+  border-radius: 13px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f8f9fc;
+  color: #333;
+}
+
+header h1 {
+  font-size: 2.8em;
+  margin-bottom: 10px;
+}
+
+img {
+  width: 125px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.form-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  padding: 30px;
+}
+
+.form-card h1 {
+  margin-bottom: 20px;
+  color: #003973;
+}
+
+
+
+
+.topic{
+  color: #333;
+  display: block;
+  text-align: start;
+  margin-bottom: 10px;
+  margin-top: 15px;
+}
+
+
+
+
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+button {
+  background: #003973;
+  color: #fff;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #0057a3;
+}
+
+.feature h3 {
+  color: #003973;
+  margin-bottom: 10px;
+}
+
+label {
+  color: #333;
+  display: block;
+  text-align: start;
+  display: block;
+}
+
+input{
+  font-size: 16px;
+  padding: 10px;
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+select{
+  font-size: 16px;
+  padding: 10px;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.sub{
+  font-size: 18px;
+  background-color: #12cbe7;
+  color: rgb(166, 0, 255);
+  width: 25%;
+  margin-top: 15px;
+  cursor: pointer;
+}
+

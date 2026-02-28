@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Basic Home Budget</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <style>
+        .background {
+            background-image: url('bg3.avif');
+            background-position: center;
+            background-size: cover;
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fc;
+            color: #333;
+        }
+
+        .content {
+            position: relative;
+            text-align: center;
+            color: white;
+            background-color: #fffeebdc;
+            margin-top: 70px;
+            margin-left: 16%;
+            margin-right: 16%;
+            border-color: gold;
+            border-width: 4px;
+            border-style: solid;
+            border-radius: 13px;
+        }
+
+        img {
+            width: 125px;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+        }
+
+        .one {
+            color: rgb(249, 0, 0);
+        }
+
+        .container {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            margin-left: 100px;
+            margin-right: 100px;
+        }
+
+        h1 {
+            color: goldenrod;
+        }
+
+        .subtitle {
+            color: black;
+            text-align: start;
+        }
+
+        .choice {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border-color: gold;
+            margin: 10px;
+        }
+
+        .cost {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px;
+            background-color: rgb(116, 7, 241);
+        }
+
+       #result{
+        color: rgb(255, 0, 136);
+        font-size: larger;
+        font-weight: bolder;
+       }
+
+        .cost {
+      margin-top: 25px;
+      width: 100%;
+      background-color: #f07001;
+      color: white;
+      border: none;
+      padding: 15px;
+      font-size: 1.1em;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+  .container {
+    margin: 10px;
+    padding: 15px;
+  }
+
+  .content {
+    margin: 10px;
+  }
+
+  img {
+    width: 80px;
+  }
+}
+
+    </style>
+
+</head>
+
+<body>
+    <div class="background">
+
+        <div class="content">
+            <header>
+                <img src="logo.png">
+                <h1 class="one">Dream Home Budget Estimator</h1>
+                <h3 class="one">Plan Smart!! Dream Big!!</h3>
+            </header>
+
+            <div class="container">
+                <h1>Estimate Your premium Home Budget</h1>
+
+                <form id="estimatorForm">
+                    <h3 for="bhk" class="subtitle">select BHK</h3>
+                    <select id="bhk" class="choice">
+                        <option value="">-- choose --</option>
+                        <option value="1">1 BHK</option>
+                        <option value="2">2 BHK</option>
+                        <option value="3">3 BHK</option>
+                        <option value="4">4 BHK</option>
+                        <option value="5">5 BHK</option>
+                    </select>
+                    <h3 for="floors" class="subtitle">Select Floors</h3>
+                    <select id="floors" class="choice">
+                        <option value="">-- choose --</option>
+                        <option value="1">1 floor</option>
+                        <option value="2">2 floors</option>
+                        <option value="3">3 floors</option>
+                    </select>
+                    <h3 for="area" class="subtitle">Total Area(sq.ft)</h3>
+                    <input type="number" id="area" class="choice" placeholder="e.g., 1200" min="100" required>
+                    
+
+                    <button type="submit" class="cost">Estimate Cost</button>
+                </form>
+                <div id="result" class="text-center"></div>
+            </div>
+
+            <script>
+                document.getElementById("estimatorForm").addEventListener("submit", function (event) {
+                    event.preventDefault();
+
+                    const bhk = document.getElementById("bhk").value;
+                    const floors = parseInt(document.getElementById("floors").value);
+                    const area = parseFloat(document.getElementById("area").value);
+
+                    if (!bhk || isNaN(floors) || isNaN(area) || area <= 0) {
+                        document.getElementById("result").textContent = "❌ Please fill all fields correctly.";
+                        document.getElementById("result").style.display = "block";
+                        return;
+                    }
+
+                    // Rates for Basic Design
+                    const rateMin = 3050;
+                    const rateMax = 3250;
+
+                    const totalBuiltArea = area * floors;
+                    const costMin = totalBuiltArea * rateMin;
+                    const costMax = totalBuiltArea * rateMax;
+
+                    document.getElementById("result").style.display = "block";
+                    document.getElementById("result").innerHTML = `
+                      ✅ <strong>Estimated Construction Cost:</strong><br>
+                      <strong>₹${costMin.toLocaleString()} – ₹${costMax.toLocaleString()}</strong>
+                 `;
+                });
+            </script>
+        </div>
+    </div>
+</body>
+
+</html>
